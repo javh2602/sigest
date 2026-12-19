@@ -1,0 +1,493 @@
+.pdf-viewer-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #2c2c2c;
+}
+
+.pdf-toolbar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50px;
+    background: #1a1a1a;
+    border-bottom: 1px solid #3a3a3a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 1002;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.page-info {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+}
+
+.pdf-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.pdf-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #82214e;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(130, 33, 78, 0.3);
+}
+
+.pdf-action-btn:hover {
+    background: #6b1d3f;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(130, 33, 78, 0.4);
+}
+
+.pdf-action-btn:active {
+    transform: translateY(0);
+}
+
+.pdf-action-btn i {
+    font-size: 16px;
+}
+
+.pdf-container {
+    flex: 1;
+    overflow: auto;
+    padding: 20px;
+    background: #2c2c2c;
+    margin-right: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.page {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    background: white;
+    margin: 0 auto 20px auto;
+}
+
+.drawing-layer {
+    cursor: crosshair !important;
+}
+
+
+[data-selection-rect='true'] {
+    transition: all 0.1s ease;
+}
+
+[data-highlight-type='area'][data-author-role='Estudiante'] {
+    background-color: rgba(
+        135,
+        206,
+        235,
+        0.2
+    ) !important;
+    border: 1px solid #4682b4 !important;
+}
+
+[data-highlight-type='area'][data-author-role='Docente'] {
+    background-color: rgba(
+        255,
+        255,
+        0,
+        0.2
+    ) !important;
+    border: 1px solid #ffc107 !important;
+}
+
+[data-highlight-type='area']:not([data-author-role]) {
+    background-color: rgba(
+        255,
+        255,
+        0,
+        0.2
+    ) !important;
+    border: 1px solid #ffc107 !important;
+}
+
+.annotation-popup {
+    position: fixed;
+    background: white;
+    border: 2px solid #007bff;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    width: 350px;
+    max-width: 90vw;
+    max-height: 400px;
+    z-index: 1002;
+    overflow: hidden;
+}
+
+.annotation-popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.annotation-popup-header h4 {
+    margin: 0;
+    color: #333;
+    font-size: 16px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: #666;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+.annotation-popup textarea {
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 8px;
+    font-family: inherit;
+    resize: vertical;
+    margin-bottom: 12px;
+    box-sizing: border-box;
+    min-height: 80px;
+    max-height: 120px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.annotation-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.cancel-btn,
+.save-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.cancel-btn {
+    background: #f8f9fa;
+    color: #666;
+}
+
+.cancel-btn:hover {
+    background: #e9ecef;
+}
+
+.save-btn {
+    background: #007bff;
+    color: white;
+}
+
+.save-btn:hover:not(:disabled) {
+    background: #0056b3;
+}
+
+.save-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.annotations-sidebar {
+    position: fixed;
+    right: 0;
+    top: 60px;
+    width: 300px;
+    height: calc(100% - 60px);
+    background: white;
+    border-left: 1px solid #ddd;
+    padding: 16px;
+    overflow-y: auto;
+    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+
+.annotations-sidebar h3 {
+    margin: 0 0 16px 0;
+    color: #333;
+    font-size: 18px;
+}
+
+.no-comments-message {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: #6b7280;
+}
+
+.no-comments-message p {
+    margin: 0;
+    font-size: 1rem;
+    font-style: italic;
+}
+
+.annotation-item {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    box-sizing: border-box;
+}
+
+.annotation-item.area-annotation {
+    border-left: 4px solid #17a2b8;
+}
+
+.annotation-item.area-annotation.student-annotation {
+    border-left: 4px solid #4682b4;
+}
+
+.annotation-item:hover {
+    background: #e9ecef;
+    border-color: #007bff;
+    transform: translateX(-2px);
+    box-shadow: 2px 2px 8px rgba(0, 123, 255, 0.2);
+}
+
+.annotation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.annotation-actions-menu {
+    display: flex;
+    gap: 4px;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 3px;
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+}
+
+.action-btn:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.edit-btn:hover {
+    background-color: rgba(0, 123, 255, 0.1);
+}
+
+.delete-btn:hover {
+    background-color: rgba(220, 53, 69, 0.1);
+}
+
+.annotation-author-info {
+    margin-bottom: 8px;
+    padding: 6px 8px;
+    background: rgba(0, 123, 255, 0.05);
+    border-radius: 4px;
+    border-left: 3px solid #007bff;
+}
+
+.annotation-type-badge {
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.area-badge {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffc107;
+}
+
+.comment-badge {
+    background: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #17a2b8;
+}
+
+.annotation-author {
+    font-weight: bold;
+    color: #007bff;
+    font-size: 14px;
+    margin-bottom: 2px;
+}
+
+.annotation-role {
+    font-size: 12px;
+    color: #6c757d;
+    font-style: italic;
+}
+
+.annotation-comment {
+    color: #333;
+    font-size: 14px;
+    margin-bottom: 6px;
+    word-wrap: break-word;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.4;
+    max-width: 100%;
+}
+
+.annotation-date {
+    font-size: 12px;
+    color: #888;
+}
+
+.edit-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.edit-modal {
+    background: white;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.edit-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.edit-modal-header h4 {
+    margin: 0;
+    color: #333;
+    font-size: 18px;
+}
+
+.edit-modal-content {
+    padding: 16px;
+}
+
+.edit-modal-content textarea {
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 12px;
+    font-family: inherit;
+    resize: vertical;
+    box-sizing: border-box;
+    min-height: 120px;
+    font-size: 14px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.edit-modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    padding: 16px;
+    border-top: 1px solid #dee2e6;
+}
+
+@keyframes highlightPulse {
+    0% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+    100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+}
+
+.pdf-viewer-container.drawing {
+    cursor: crosshair;
+}
+
+.pdf-viewer-container.drawing .drawing-layer {
+    cursor: crosshair;
+}
+
+@media (max-width: 768px) {
+    .pdf-toolbar {
+        padding: 0 10px;
+        height: auto;
+        min-height: 50px;
+        flex-wrap: wrap;
+    }
+
+    .pdf-actions {
+        gap: 6px;
+    }
+
+    .pdf-action-btn {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+
+    .pdf-action-btn span {
+        display: none;
+    }
+
+    .pdf-action-btn i {
+        font-size: 18px;
+    }
+
+    .page-info {
+        font-size: 12px;
+        padding: 4px 8px;
+    }
+}

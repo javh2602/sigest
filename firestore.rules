@@ -1,0 +1,21 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function correoInstitucional() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email.matches('.*@(est\\.)?univalle\\.edu');
+    }
+
+    match /users/{userId} {
+      allow read, update, delete: if correoInstitucional();
+      allow create: if correoInstitucional();
+    }
+
+    match /{document=**} {
+      allow read, write: if correoInstitucional();
+    }
+  }
+}
